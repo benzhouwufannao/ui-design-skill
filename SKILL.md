@@ -1,11 +1,11 @@
 ---
-name: ui-app-skill
-description: 设计、优化和评审手机 App 或移动 Web（mobile app UI, iOS, Android, mobile web, Figma, mobile report, UI review），支持参考图转译、桌面报表移动适配，以及 Figma、HTML、原生工程交付。侧重内容范围、移动端结构和可验证交付；纯桌面 BI、SaaS 后台、指标文档及普通营销网站/平面海报使用对应工作流。
+name: ui-design-skill
+description: 设计、优化和评审手机 App、移动 Web 及 PC 端 SaaS 管理后台/桌面工作台（mobile app UI, iOS, Android, mobile web, PC SaaS, admin dashboard, B2B portal, Figma, report, UI review），支持参考图转译、桌面与移动报表设计/适配，以及 Figma、HTML、原生/Web 工程交付。侧重内容范围、信息架构、端侧结构与可验证交付；纯指标文档及普通营销网站/平面海报使用对应工作流。
 ---
 
-# UI App Design
+# UI App & PC SaaS Design
 
-Focus on mobile information hierarchy, readable real content, and usable task flows. Create a mobile experience that people can inspect, continue editing, and operate when an interactive artifact is requested. Preserve the user's product, platform, accepted choices, and requested scope. Public references and other skills inform decisions; they do not replace the brief or require a paid service.
+Focus on clear information hierarchy, readable real content, and usable task flows across mobile apps, mobile web, and desktop PC SaaS/admin workbenches. Create an experience that people can inspect, continue editing, and operate when an interactive artifact is requested. Preserve the user's product, platform, accepted choices, and requested scope. Public references and other skills inform decisions; they do not replace the brief or require a paid service.
 
 ## Hard Rules
 
@@ -23,6 +23,7 @@ Inspect supplied screens, files, and project conventions. Choose the action firs
 | Action | Working path |
 |---|---|
 | New app or substantial redesign | Core journey → resolve open design decisions → render and validate a representative screen in §4 → apply the validated system to the remaining screens |
+| New PC SaaS / admin workbench | Read [pc-saas-workbench.md](references/pc-saas-workbench.md) → inspect existing navigation IA (primary/secondary rails, topbar, role scope) and local tokens → resolve menu placement rationale, filter/table/KPI density, and action hierarchy → validate one representative desktop screen (e.g., 1440×900) in §4 before expanding |
 | Local revision or polish | Find the affected element and shared dependencies → make the smallest coherent change in the existing artifact → compare the affected region at the same viewport and verify affected behavior. Preserve accepted content, visual identity, business relationships, and interactions outside the change. Start here even when design documentation is absent. |
 | New mobile report or desktop report adaptation | Read [mobile-reports.md](references/mobile-reports.md) → identify visible metrics, calculation grain, and comparison relationships → choose the first-view decision and any drill-down → validate the representative screen in §4 and verify the displayed data independently |
 | Reference translation | Inspect supplied images → extract visual rules → original composition → compare |
@@ -47,6 +48,7 @@ Start with the deliverable the user can review. A request to “先生成 HTML �
 Read only the references for the chosen route:
 
 - Editable document (Figma / Penpot / etc.): [design-editor-delivery.md](references/design-editor-delivery.md).
+- PC SaaS / admin workbench / B2B portal: [pc-saas-workbench.md](references/pc-saas-workbench.md).
 - Standalone mobile HTML: [mobile-html-layout.md](references/mobile-html-layout.md). Inline previews use the host's embedding/layout rules instead; preserve the mobile usability checks that fit that surface.
 - Native behavior (iOS / Android): [native-platforms.md](references/native-platforms.md).
 - Engineering output or requested developer handoff: [implementation-handoff.md](references/implementation-handoff.md).
@@ -54,8 +56,8 @@ Read only the references for the chosen route:
 ## Coordination with other skills and tools
 
 - **Brand / project asset packs (Style Lock)**: if the workspace or user context provides a `DESIGN.md`, `tokens.json`, or `taste-bank` / lessons file for the target product or brand, read it before making visual decisions and treat its palette, typography, geometry, and prohibitions as the authoritative Style Lock.
-- **`ui-ux-pro-max`** (when installed): use it first for unresolved design-system decisions (styles, palettes, font pairings, chart types); `ui-app-skill` owns mobile content structure, task flows, delivery, and verification. Keep existing brand/accepted designs intact; for local edits query only the affected gap. Run its search script from its actual install directory, generate a full design system only when a new project lacks direction, and verify product/medium fit before adopting results.
-- **Sibling design skills** (when installed): hand off desktop-only SaaS/admin dashboards to `interface-design`, static posters/artwork to `canvas-design`, and layer `web-design-guidelines` when a web UI/accessibility code audit is requested alongside mobile work.
+- **`ui-ux-pro-max`** (when installed): use it first for unresolved design-system decisions (styles, palettes, font pairings, chart types); `ui-design-skill` owns mobile & PC SaaS content structure, navigation IA, task flows, delivery, and verification. Keep existing brand/accepted designs intact; for local edits query only the affected gap. Run its search script from its actual install directory, generate a full design system only when a new project lacks direction, and verify product/medium fit before adopting results.
+- **Sibling design skills** (when installed): for PC SaaS/admin workbenches and B2B portals, `ui-design-skill` remains the primary workflow (optionally pairing with `interface-design` for desktop craft checks); hand off static posters/artwork to `canvas-design`, and layer `web-design-guidelines` when a web UI/accessibility code audit is requested.
 - **Tool & optional skills**: before calling Figma MCP tools, load the matching prerequisite skill (e.g., `figma-use`, `figma-generate-design`, `figma-design-to-code`, `figma-swiftui`). Use optional visual/asset skills (such as `visual-reference-craft` or an Eagle skill) only if installed in the current environment; if absent, proceed with independent work without blocking and note any material gap.
 - **Unresolved layout/type/chart choices**: read [layout-decisions.md](references/layout-decisions.md). Design suggestions never override the user's delivery medium, data relationships, or requested scope.
 
@@ -83,7 +85,7 @@ Keep a compact record of what each selected source contributes and its limits. C
 
 Assess proposed components, layout, formatting, and interactions against the user's actual target platform. Prefer supported components where appropriate; distinguish native support, custom dependencies, workarounds, and uncertain capabilities. Verify version-sensitive claims in the platform's official documentation. Keep implementation mappings in project notes. Prototype rendering alone does not verify another platform's behavior, and a project-specific platform choice does not become a default for future tasks.
 
-For a constrained editor or reporting platform, use [implementation-handoff.md § Platform capability contract](references/implementation-handoff.md#platform-capability-contract) before promising feasibility. A desktop-only BI task belongs to that platform's workflow; this skill supplies transferable reference and data principles without turning it into a mobile App task.
+For a constrained editor or third-party BI reporting platform (e.g., PowerBI/Tableau), use [implementation-handoff.md § Platform capability contract](references/implementation-handoff.md#platform-capability-contract) before promising feasibility. Self-built PC SaaS dashboards and admin workbenches are handled directly by this skill using desktop viewport, navigation IA, and data-density principles.
 
 ## 3. Make concrete visual decisions
 
