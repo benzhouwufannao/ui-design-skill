@@ -1,6 +1,12 @@
-# Concrete Mobile Visual Decisions
+# Visual Decisions for Mobile and Desktop
 
 Read for new designs or substantial visual revisions. Preserve established brand rules; these are decision aids rather than a fixed aesthetic.
+
+## Desktop visual hierarchy
+
+At intended size, trace the eye from page identity to the decision or action and its evidence. Keep repeated controls visually quieter than record content. Group related values through alignment and spacing before adding panels. Reserve boundaries for independently actionable or scrollable regions. Align numeric columns by precision and compare realistic short, long and missing values.
+
+Check the actual active, hover and keyboard focus states against the baseline. If a selected row hides warning text or competing accents obscure the primary action, correct the affected tokens. Compare the result with the approved reference at matched scale. Preserve existing desktop conventions when mobile examples below do not apply.
 
 ## Start from content
 

@@ -27,6 +27,13 @@ For design-only documents, inspect the specified journey, component states, and 
 | Dynamic layout | Exercise the relevant long-text, zero/missing/large-value or filter states from layout-decisions.md; inspect whether changing content intrudes into another region |
 | Developer handoff, when requested | Verify entry point, real component-library usage, fixture/API boundaries, assets, and remaining host dependencies; distinguish prototype from integrated code |
 
+## Business and desktop checks
+
+- Can the intended role locate the primary action or answer the first-view question? Identify the visible evidence. Remove unsupported actions, decorative metrics and redundant steps introduced by the change.
+- For affected fields compare the requirement with the source, unit and permission scope. Distinguish demonstrated data from verified bindings. Put open business questions outside the shipped interface.
+- For desktop workbenches inspect the narrowest supported container and a representative target. Check navigation, long labels, scroll reach, sticky intersections and action menus. For linked analytics use the [dashboard checks](dashboard-design.md).
+- For local edits compare the same region before and after, including neighboring controls and shared behavior. Skip unrelated workflows. A static frame can show a planned state but cannot prove runtime behavior.
+
 ## Layout and interaction evidence
 
 For standalone mobile HTML, execute [mobile-html-layout.md](mobile-html-layout.md). For an inline prototype, use the host's embedding rules and measure within the rendered product surface; do not impose viewport-fixed navigation or full-page height on a content-sized conversation frame. Record relevant viewport/container dimensions, actual text scale, navigation position, end-of-scroll clearance, horizontal overflow, and project-specific limits. Inspect screenshots for clipping and overlap independently of DOM overflow measurements. Save final-state evidence after corrections.
@@ -78,6 +85,6 @@ Use a compact table or equivalent structured record for the applicable checks:
 
 Measure interactive element bounds to establish touch-target dimensions. Use screenshots for clipping, hierarchy, and visual overlap; a screenshot alone cannot prove an invisible hit region's size or successful persistence. A no-overflow measurement does not establish no-clipping. Identify the final screenshot and measured clearance for fixed navigation at scroll end.
 
-For standalone HTML, `check-mobile.cjs` can check named bottom-navigation and dialog structures using the selector options in [mobile-html-layout.md](mobile-html-layout.md#automated-checks). Unrequested checks are reported as `not-requested`, not passed. Candidate clipping and small-text findings require visual review; source code or script execution alone does not establish aesthetic quality.
+For standalone mobile HTML, `check-mobile.cjs` can check named bottom-navigation and dialog structures using the selector options in [mobile-html-layout.md](mobile-html-layout.md#automated-checks). Unrequested checks are reported as `not-requested`, not passed. Candidate clipping and small-text findings require visual review; source code or script execution alone does not establish aesthetic quality.
 
 Keep the record proportional to the work: a small edit can have a few inline entries, while a larger prototype may retain a verification file beside its artifact. Do not mark hypothetical examples or unexecuted checks as passed. Update stale evidence after changes that affect its conclusion.

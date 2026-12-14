@@ -5,39 +5,26 @@ Read this reference when designing, redesigning, or reviewing desktop PC SaaS ad
 ## 1. Navigation & Information Architecture (IA)
 
 - **Preserve existing primary navigation first**: when extending an existing backend system, inspect its live screenshots or current menu before drawing. Keep the primary menu structure and item order consistent across sibling screens unless the brief explicitly asks for an IA overhaul.
-- **Justify every new secondary entry**: never place a new feature arbitrarily. Assign new pages to secondary menus by user mental model and document a 1-sentence rationale ready for stakeholder review:
-  - *Monitoring / daily reports / progress dashboards* → **Dashboard / 经营中心**
-  - *Entity profiles / tags / segmentation / tiers* → **客户管理 / 会员管理** (who the user is)
-  - *Campaigns / coupons / points ratio / incentives* → **营销管理** (how to incentivize them)
-  - *Settlement / balance / payout / billing* → **财务 / 余额管理**
-- **Reuse existing tabs before adding menu bloat**: when a new capability upgrades an existing configuration (e.g., tier-based points ratio upgrading base points settings), embed it as a new Tab inside the existing page instead of inventing a redundant submenu item.
-- **Dual-column sidebar alignment**: for classic dark-primary + white-secondary navigation:
-  - Keep the top header of the secondary column (`e.g., 52px`) **strictly equal in height** to the right-side main Topbar, connected by a continuous 1px bottom hairline.
-  - Display the active primary module title cleanly in the secondary header; avoid leaving a blank white void above submenu items.
-  - Keep the primary dark rail clean—place the official brand logo at the top without cluttering it with unrequested role badges unless multi-tenant switching requires one.
+- Group features by user task and role. A menu label from a different project is only an example. Reuse an existing page, tab or in-place state when it already serves the task. Check [requirements](product-requirements.md) before adding a new entry.
+- In a dual-rail layout, align adjacent headers where they share a baseline. Follow existing navigation geometry, focus states and role visibility. A single rail or top navigation can already be sufficient.
 
-## 2. Desktop Viewport, Layout & Clipping Prevention
+## 2. Desktop layout and density
 
-- **Standard validation viewport**: validate primary desktop screens at **1440×900** (or the product's actual target width) before expanding to remaining screens.
-- **Explicit column-width budgeting**: calculate `availableTableWidth = viewportWidth - primaryNav - secondaryNav - horizontalPadding`. Ensure the sum of table column widths and gaps fits comfortably inside `availableTableWidth` so rightmost status/action columns are never clipped.
-- **KPI numbers never wrap**: keep headline KPI figures (e.g., `¥ 2,486,500`, `128,600 分`) on a single line (`WIDTH_AND_HEIGHT` / `white-space: nowrap`), sized clearly above supporting labels.
-- **Hierarchy of a workbench screen**:
-  1. **Topbar** (`52px`): breadcrumb path + global scope/status tag + user identity.
-  2. **Page Header**: concise page title + 1-line value subtitle + primary/secondary actions on the right.
-  3. **Filter / Control Strip**: compact horizontal bar for time range, region/org drill-down, status, and search.
-  4. **Summary KPI Row**: 3–4 scannable cards max, each showing value + delta/benchmark/status cue.
-  5. **Primary Workspace**: hierarchical drill-down table, review queue, dual-column profile, or rule matrix + live calculator preview.
+- Validate the primary screen at the product’s target size, or start with 1440×900 when unspecified. Check the actual content container after navigation, panels, padding, borders and scrollbars. Account for both expanded and collapsed navigation when supported.
+- Choose the main region from the task. A queue needs visible status and row actions. A configuration form needs clear grouping, validation and save behavior. For analytics follow [dashboard-design.md](dashboard-design.md). Add a subtitle, filters or KPI strip only when each contributes distinct information.
+- Compare usable width with column minimums, including selection and actions. Preserve identifiers, units and essential actions. For wide data, prefer deliberate table scrolling over page overflow. Pin columns only when they leave enough reading space. Test the last row and last column with long values and an open action menu.
+- Keep values and units together where possible. If a value does not fit, adjust layout or use an approved compact notation with accessible exact values. Never silently clip precision.
 
 ## 3. High-Contrast Brand Color & Token Hygiene
 
 - **Avoid low-readability dark-bg + neon-text combinations**: for high-luminance brand accents (e.g., neon green, bright yellow), default to **bright brand fill + dark ink bold text** (`亮底黑字`) on active nav items, primary buttons, selected tabs, and highlight pills.
-- **Semantic Chinese naming for team libraries**: when building or organizing local Figma color variables and text styles for Chinese product teams, group them by semantic Chinese paths (e.g., `品牌色/品牌主绿`, `中性色/主文字`, `状态色/警示橙底`, `标题/页面主标题`, `数据/KPI大数字`) while keeping the original English token name and hex in the `description` field for developer handoff.
-- **Bind variables and styles, never raw duplicates**: set explicit variable `scopes` (`TEXT_FILL`, `FRAME_FILL`, `STROKE_COLOR`) so property pickers stay clean. In-place renaming preserves variable IDs without breaking existing bindings.
+- **Semantic Chinese naming for team libraries**: when creating a new library for a Chinese team without an existing naming convention, group them by semantic Chinese paths (e.g., `品牌色/品牌主绿`, `中性色/主文字`, `状态色/警示橙底`, `标题/页面主标题`, `数据/KPI大数字`) while keeping the original English token name and hex in the `description` field for developer handoff.
+- **Bind variables and styles, never raw duplicates**: set explicit variable `scopes` (`TEXT_FILL`, `FRAME_FILL`, `STROKE_COLOR`) so property pickers stay clean. Preserve existing names and bindings unless library changes are in scope.
 
 ## 4. Icons & Brand Assets
 
 - **Official brand logo**: reuse the project's exact vector logo asset (cloned from the file or brand kit) rather than approximating it with plain text.
-- **Local vector icon libraries first**: when a local icon MCP such as **`shitu`（拾图）** is connected, pull a single consistent line-icon family (e.g., `Lucide` 16×16, `stroke-width="1.8"`) for all sidebar and utility icons. Replace `currentColor` with explicit high-contrast hex values matching active/inactive states.
+- **Local vector icon libraries first**: reuse the project icon family first. If missing and a local icon MCP such as **`shitu`（拾图）** is connected, pull a single consistent line-icon family (e.g., `Lucide` 16×16, `stroke-width="1.8"`) for all sidebar and utility icons. Preserve inherited colors in code. Bind editor fills to semantic variables where available.
 
 ## 5. Review-Ready Handoff Artifacts (B2B / Enterprise)
 
